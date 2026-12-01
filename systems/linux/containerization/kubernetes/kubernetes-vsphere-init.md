@@ -93,10 +93,13 @@ for tool in kube-proxy kubeadm kubectl kubectl-convert kubelet mounter;do
 	rm -vf $tool
 done
 
-pkgList="jq yq kubectx helmfile-snap zed"
+pkgList="jq yq kubectx zed"
 for pkg in $pkgList; do which $pkg >/dev/null || sudo snap install "$pkg" --classic;done
 
 which helm || curl -s https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash
+
+printf '%s\n' '#!/bin/sh' 'podman run --rm --net=host -v "${HOME}/.kube:/helm/.kube" -v "${HOME}/.config/helm:/helm/.config/helm" -v "${PWD}:/wd" --workdir /wd ghcr.io/helmfile/helmfile:v1.1.0 helmfile "$@"' | sudo tee /usr/local/bin/helmfile >/dev/null
+sudo chmod +x /usr/local/bin/helmfile
 
 sudo helm plugin install --verify=false https://github.com/databus23/helm-diff
 sudo helm plugin install --verify=false https://github.com/aslafy-z/helm-git
