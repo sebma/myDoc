@@ -49,7 +49,7 @@ git config -e # Pour editer a la mano
 $TSC_ClusterIP=172.16.0.1 # A ADAPTER
 which brew >/dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 brew install iproute2 curl wget jq yq moreutils gnutls netcat btop fastfetch zed meld
-brew install helm k9s kubectl kubectl-tree kubectx kubetui podman podman-compose podman-tui sofka
+brew install helm helmfile k9s kubectl kubectl-tree kubectx kubetui podman podman-compose podman-tui sofka
 brew install fluxcd/tap/flux
 brew install kubent kompose tanzu-cli
 brew install --cask vscodium pulsar
@@ -187,7 +187,7 @@ $TSC_ClusterIP=172.16.0.1 # A ADAPTER
 $sudo = "sudo.ps1"
 $sudo scoop bucket add kubetui https://github.com/sarub0b0/scoop-bucket
 $sudo scoop install -g curl wget jq yq putty-cac gnutls netcat
-$sudo scoop install -g podman podman-tui kubectl kubeadm kubectx kubens k9s helm kubetui
+$sudo scoop install -g podman podman-tui kubectl kubeadm kubectx kubens k9s helm helmfile kubetui
 $sudo scoop install -g kubent kompose flux
 $sudo choco install -y vscode vscodium pulsar zed winmerge
 $sudo helm plugin install --verify=false https://github.com/databus23/helm-diff
