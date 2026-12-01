@@ -54,6 +54,9 @@ brew install fluxcd/tap/flux
 brew install kubent kompose tanzu-cli
 brew install --cask vscodium pulsar
 
+helm plugin install --verify=false https://github.com/databus23/helm-diff
+helm plugin install --verify=false https://github.com/aslafy-z/helm-git
+
 wget -c --no-check-certificate -nv https://$TSC_ClusterIP/wcp/plugin/$(uname -s | tr [:upper:] [:lower:])-amd64/vsphere-plugin.zip
 sudo unzip -d /usr/local/ vsphere-plugin.zip bin/kubectl-vsphere
 rm -vf vsphere-plugin.zip
@@ -94,6 +97,10 @@ pkgList="jq yq kubectx zed"
 for pkg in $pkgList; do which $pkg >/dev/null || sudo snap install "$pkg" --classic;done
 
 which helm || curl -s https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash
+
+sudo helm plugin install --verify=false https://github.com/databus23/helm-diff
+sudo helm plugin install --verify=false https://github.com/aslafy-z/helm-git
+
 if ! which k9s;then
 	wget -c https://github.com/derailed/k9s/releases/latest/download/k9s_Linux_amd64.tar.gz
 	tar xvzf k9s_Linux_amd64.tar.gz k9s
@@ -166,7 +173,7 @@ EOF
 [ssh-agent configuration](../../ssh-agent.md)
 
 <details>
-<summary>Environnement de travail</summary>
+<summary>I.D.E.</summary>
 
 Install ( [vscodium](https://github.com/VSCodium/vscodium) || [Pulsar](https://github.com/pulsar-edit/pulsar) || [zed](https://github.com/zed-industries/zed) ) + ( [GitHub Desktop](https://desktop.github.com/download/) || [Gitnuro](https://github.com/JetpackDuba/Gitnuro) || [gitahead](https://github.com/gitahead/gitahead) )
 
@@ -183,6 +190,9 @@ $sudo scoop install -g curl wget jq yq putty-cac gnutls netcat
 $sudo scoop install -g podman podman-tui kubectl kubeadm kubectx kubens k9s helm kubetui
 $sudo scoop install -g kubent kompose flux
 $sudo choco install -y vscode vscodium pulsar zed winmerge
+$sudo helm plugin install --verify=false https://github.com/databus23/helm-diff
+$sudo helm plugin install --verify=false https://github.com/aslafy-z/helm-git
+
 $sudo wget.exe -c --no-check-certificate https://$TSC_ClusterIP/wcp/plugin/windows-amd64/vsphere-plugin.zip
 Expand-Archive vsphere-plugin.zip
 $sudo move .\bin\kubectl-vsphere.exe "$ENV:windir/system32"
