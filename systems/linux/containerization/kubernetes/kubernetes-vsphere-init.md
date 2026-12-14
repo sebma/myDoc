@@ -183,6 +183,14 @@ Install ( [vscodium](https://github.com/VSCodium/vscodium) || [Pulsar](https://g
 </details>
 
 <details>
+<summary>Git GUIs</summary>
+
+- gitk
+- git gui
+
+</details>
+
+<details>
 <summary>Kubernetes vSphere tool requirements for Windows clients</summary>
 
 ```pwsh
