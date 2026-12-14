@@ -1,9 +1,14 @@
 # Find DNS Lookups being done
-## On Linux :
+## On Linux or macOS :
+### With `tcpdump`
 ```shell
 sudo tcpdump -nl dst port 53 | awk '/\sA/{print$(NF-1)}'
-
 ```
+### With `termshark`
+```shell
+sudo termshark -f "dst port 53"
+```
+
 ## On Windows :
 ### With `pktmon`
 ```shell
