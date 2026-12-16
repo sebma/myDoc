@@ -1,6 +1,7 @@
 # Resolve DNS name from inside container
 ```shell
 getent hosts linuxfr.org
+getent ahostsv4 google.fr
 ```
 
 # Find IPv4 from inside container
