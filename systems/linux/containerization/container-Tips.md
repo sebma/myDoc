@@ -1,3 +1,8 @@
+# Resolve DNS name from inside container
+```shell
+getent hosts linuxfr.org
+```
+
 # Find IPv4 from inside container
 ```shell
 hostname -I
