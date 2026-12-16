@@ -7,6 +7,8 @@ getent hosts linuxfr.org
 ```shell
 hostname -I
 # OR
+hostname -i
+# OR
 getent ahostsv4 $HOSTNAME
 # OR
 grep -B1 "/32 host" /proc/net/fib_trie | egrep -v 'LOCAL|127.0.0.1|^--' | sort -u
