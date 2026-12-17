@@ -14,5 +14,7 @@ ip link show dev $iface | grep -oP 'mtu\s\K\d+'
 ```
 # If it does not work
 ```shell
-journalctl -u NetworkManager -b --no-pager | grep -i mtu
+journalctl -u NetworkManager -b --no-hostname | grep -i mtu
+$sudo nmcli connection modify $iface 802-3-ethernet.mtu auto
+nmcli -g 802-3-ethernet.mtu connection show $iface
 ```
