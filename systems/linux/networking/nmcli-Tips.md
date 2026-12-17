@@ -1,7 +1,7 @@
 # Change the MTU of a Network Interface
 ```shell
 iface=ens18 # to be adapted
-sudo ip link set dev $iface mtu 9000 # Not permanent
+$sudo ip link set dev $iface mtu 9000 # Not permanent
 $sudo nmcli connection modify $iface 802-3-ethernet.mtu 9000
 $sudo nmcli device reapply $iface
 ```
