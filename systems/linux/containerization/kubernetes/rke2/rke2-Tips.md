@@ -1,9 +1,9 @@
 # When internal RKE2 certificates renewall failed in `~/.kube/config`
 ```shell
 # Back up the current configuration.
-mv $HOME/.kube/config $HOME/.kube/config.bkp
+mv -v $HOME/.kube/config $HOME/.kube/config.bkp
 # Generate the configuration file again:
-cat /etc/rancher/rke2/rke2.yaml > $HOME/.kube/config
+$sudo cp -piv /etc/rancher/rke2/rke2.yaml $HOME/.kube/config
 # Update the configuration file with the correct namespace:
 rke2 certificate check --output table
 kubectl cluster-info
